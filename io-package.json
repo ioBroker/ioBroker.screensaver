@@ -1,9 +1,9 @@
 {
   "common": {
     "name": "screensaver",
-    "version": "0.1.1",
+    "version": "0.2.0",
     "news": {
-      "NEXT": {
+      "0.2.0": {
         "en": "Immich in Docker is now Immich 4 with PostgreSQL 19. An existing database is converted on the first start and the old one is kept; back up the folder of the photos before the update\nThe Immich app on the phone must be version 3 or newer",
         "de": "Immich in Docker ist jetzt Immich 4 mit PostgreSQL 19. Eine vorhandene Datenbank wird beim ersten Start umgewandelt, die alte bleibt erhalten; vor dem Update den Ordner der Fotos sichern\nDie Immich-App auf dem Handy muss mindestens Version 3 sein",
         "ru": "Immich в Docker теперь версии 4 с PostgreSQL 19. Существующая база данных преобразуется при первом запуске, старая сохраняется; перед обновлением сделайте резервную копию папки с фотографиями\nПриложение Immich на телефоне должно быть версии 3 или новее",

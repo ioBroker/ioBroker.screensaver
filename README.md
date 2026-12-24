@@ -44,7 +44,7 @@ The web components take React from the host: web or admin must serve the shared 
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 0.2.0 (2026-12-24)
 * (@GermanBluefox) Immich in Docker is now Immich 4 with PostgreSQL 19. An existing database is converted on the first start and the old one is kept; back up the folder of the photos before the update
 * (@GermanBluefox) The Immich app on the phone must be version 3 or newer
 
