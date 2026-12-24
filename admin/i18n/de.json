@@ -79,7 +79,7 @@
     "immich_ml": "Gesichter und intelligente Suche (Machine Learning)",
     "immich_ml_help": "Ein Container mehr; braucht 1–2 GB Arbeitsspeicher mehr. Der Bilderrahmen braucht es nicht.",
     "immich_auto_update": "Immich automatisch aktualisieren",
-    "immich_auto_update_help": "Neuere Versionen von Immich 3 werden beim Start der Instanz geladen",
+    "immich_auto_update_help": "Neuere Versionen von Immich 4 werden beim Start der Instanz geladen",
     "immich_stop": "Immich mit der Instanz stoppen",
     "immich_stop_help": "Sonst läuft Immich weiter und die Handys laden weiter hoch",
     "immich_status_no_folder": "Ordner für die Fotos wählen und speichern: Dann starten die Container.",

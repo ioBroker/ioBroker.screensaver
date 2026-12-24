@@ -79,7 +79,7 @@
     "immich_ml": "人脸与智能搜索（机器学习）",
     "immich_ml_help": "多一个容器；需额外 1–2 GB 内存。相框不需要它。",
     "immich_auto_update": "自动更新 Immich",
-    "immich_auto_update_help": "实例启动时拉取 Immich 3 的更新版本",
+    "immich_auto_update_help": "实例启动时拉取 Immich 4 的更新版本",
     "immich_stop": "随实例停止 Immich",
     "immich_stop_help": "否则 Immich 继续运行，手机可继续上传",
     "immich_status_no_folder": "请选择照片文件夹并保存：之后容器才会启动。",

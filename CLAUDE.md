@@ -86,6 +86,10 @@ Single build stages: `npx tsx tasks.ts --widget-2-compile` then `--widget-3-copy
   signs in, creates a read-only API key, signs out; the key lives encrypted in `native.key` of `screensaver.0.immich`.
   Albums of type `immich` get the client as a function and are scanned when it is ready. The test runs the real
   compose file through the plugin's own parse/template/convert steps.
+  The database image is the `-upgrade` variant for good reason: adapter ≤ 0.1.1 ran PostgreSQL 14, and the plain
+  image of 19 refuses to start on such a volume. Go to the plain tag only when no such installation is left. The
+  plugin replaces the containers one after the other in the order of the file, so the old server runs for a while
+  on the new database: every new database image must work with the previous major version of Immich too.
 - `lib/immichLink.ts` — the card "Immich" in admin's quick access (Intro): an entry `immich` of `common.localLinks`
   of the instance object, `http://%ip%:<port>` for Docker (admin puts in the address of the instance's host) or the
   URL of an own Immich. `onReady` writes it only when it changes: js-controller restarts the instance on every change

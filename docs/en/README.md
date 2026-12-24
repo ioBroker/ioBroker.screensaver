@@ -93,7 +93,12 @@ Good to know:
 - The database lives in a Docker volume on the host (`iob_screensaver_0_database`): Immich does not support it on a
   network share. For a backup the folder of the photos with its `backups/` is enough.
 - The containers keep running when the instance stops, so the phones keep uploading (can be switched off). With
-  *Update Immich automatically* Docker pulls newer versions of Immich 3 when the instance starts.
+  *Update Immich automatically* Docker pulls newer versions of Immich 4 when the instance starts.
+- **Update from Immich 3** (adapter 0.1.1 and older): happens by itself on the first start. The database is converted
+  from PostgreSQL 14 to 19, which needs free space for a second copy of it; Immich can take some minutes until it
+  answers. The old database stays in the volume as `14.bak` and can be deleted when everything works. Back up the
+  folder of the photos before, and update the Immich app on the phones to version 3 or 4. An older version of the
+  adapter does not start on the converted database any more.
 - Unchecking Docker stops the containers but deletes nothing: photos and database stay.
 - Another folder for the photos moves nothing: move the content yourself first.
 - Linux hosts only: the folder must be a full path (`/…`).

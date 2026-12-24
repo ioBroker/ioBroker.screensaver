@@ -97,7 +97,12 @@ Gut zu wissen:
 - Die Datenbank liegt in einem Docker-Volume auf dem Host (`iob_screensaver_0_database`): Immich verträgt sie nicht
   auf einer Netzwerkfreigabe. Für eine Sicherung genügt der Fotoordner mit seinem `backups/`.
 - Die Container laufen weiter, wenn die Instanz stoppt, damit die Handys weiter hochladen können (abschaltbar). Mit
-  *Immich automatisch aktualisieren* lädt Docker beim Start der Instanz neuere Versionen von Immich 3.
+  *Immich automatisch aktualisieren* lädt Docker beim Start der Instanz neuere Versionen von Immich 4.
+- **Update von Immich 3** (Adapter 0.1.1 und älter): geschieht beim ersten Start von selbst. Dabei wird die Datenbank
+  von PostgreSQL 14 auf 19 umgestellt; dafür muss Platz für eine zweite Kopie frei sein, und es kann einige Minuten
+  dauern, bis Immich antwortet. Die alte Datenbank bleibt als `14.bak` im Volume und kann gelöscht werden, wenn alles
+  läuft. Vorher den Fotoordner sichern und die Immich-App auf den Handys auf Version 3 oder 4 aktualisieren. Eine
+  ältere Version des Adapters startet mit der umgestellten Datenbank nicht mehr.
 - Ohne Haken bei Docker stoppt ioBroker die Container, löscht aber nichts: Fotos und Datenbank bleiben erhalten.
 - Ein anderer Ordner für die Fotos verschiebt nichts: den Inhalt vorher selbst umziehen.
 - Nur auf Linux-Hosts: Der Ordner muss ein vollständiger Pfad sein (`/…`).

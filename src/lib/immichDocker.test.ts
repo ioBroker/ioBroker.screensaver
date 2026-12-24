@@ -34,7 +34,7 @@ function json(body: unknown, status = 200): Response {
 }
 
 /**
- * A fake Immich with the endpoints of v3.4.2 that the setup uses
+ * A fake Immich with the endpoints of v4.0.1 that the setup uses
  *
  * @param options - the server as it is found
  * @param options.admin - the account that exists; none for a new Immich
@@ -383,10 +383,15 @@ describe('docker-compose.yaml through @iobroker/plugin-docker', () => {
             assert.match(container.image, /^[^@]+:[^:@/]+$/, container.name);
             assert.ok(!container.image.startsWith('docker.io/'), container.image);
         }
+        // a volume of PostgreSQL 14 (adapter <= 0.1.1) only starts with the variant that converts it
+        assert.match(byName(list, 'database').image, /\/postgres:19-.*-upgrade$/);
+        // both parts of Immich in the same major version
+        assert.equal(byName(list, 'immich-server').image.split(':')[1], byName(list, 'immich-ml').image.split(':')[1]);
 
         const server = byName(list, 'immich-server');
         assert.deepEqual(server.ports, [{ hostPort: 2283, containerPort: 2283, protocol: 'tcp', hostIP: '0.0.0.0' }]);
         assert.deepEqual(server.mounts?.[0], { type: 'bind', source: '/srv/photos', target: '/data' });
+        assert.ok(server.mounts?.some(mount => mount.type === 'volume' && mount.target === '/cache'));
         const env = server.environment || {};
         // strings only: a boolean would differ from what Docker reports and recreate the container on every check
         for (const container of list) {
@@ -394,11 +399,11 @@ describe('docker-compose.yaml through @iobroker/plugin-docker', () => {
                 assert.equal(typeof value, 'string', `${container.name}: ${key}`);
             }
         }
-        assert.equal(env.IMMICH_MACHINE_LEARNING_ENABLED, 'false');
+        assert.equal(env.IMMICH_CONFIG_MACHINE_LEARNING_ENABLED, 'false');
         // the plugin names the containers iob_screensaver_<instance>_<name>
         assert.equal(env.DB_HOSTNAME, 'iob_screensaver_0_database');
         assert.equal(env.REDIS_HOSTNAME, 'iob_screensaver_0_redis');
-        assert.equal(env.IMMICH_MACHINE_LEARNING_URL, 'http://iob_screensaver_0_immich-ml:3003');
+        assert.equal(env.IMMICH_CONFIG_MACHINE_LEARNING_URLS, 'http://iob_screensaver_0_immich-ml:3003');
         assert.equal(env.DB_PASSWORD, byName(list, 'database').environment?.POSTGRES_PASSWORD);
     });
 
@@ -417,7 +422,7 @@ describe('docker-compose.yaml through @iobroker/plugin-docker', () => {
         );
         assert.equal(byName(list, 'immich-ml').iobEnabled, true);
         const server = byName(list, 'immich-server');
-        assert.equal(server.environment?.IMMICH_MACHINE_LEARNING_ENABLED, 'true');
+        assert.equal(server.environment?.IMMICH_CONFIG_MACHINE_LEARNING_ENABLED, 'true');
         assert.equal(server.environment?.DB_HOSTNAME, 'iob_screensaver_1_database');
         assert.equal(server.ports?.[0].hostPort, 2300);
         assert.equal(server.ports?.[0].hostIP, '192.168.1.5');

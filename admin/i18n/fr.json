@@ -79,7 +79,7 @@
     "immich_ml": "Visages et recherche intelligente (apprentissage automatique)",
     "immich_ml_help": "Un conteneur de plus ; demande 1 à 2 Go de mémoire en plus. Le cadre photo n’en a pas besoin.",
     "immich_auto_update": "Mettre à jour Immich automatiquement",
-    "immich_auto_update_help": "Les versions plus récentes d’Immich 3 sont téléchargées au démarrage de l’instance",
+    "immich_auto_update_help": "Les versions plus récentes d’Immich 4 sont téléchargées au démarrage de l’instance",
     "immich_stop": "Arrêter Immich avec l’instance",
     "immich_stop_help": "Sinon Immich continue de tourner et les téléphones continuent de téléverser",
     "immich_status_no_folder": "Choisissez le dossier des photos et enregistrez : les conteneurs démarrent alors.",

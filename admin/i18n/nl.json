@@ -79,7 +79,7 @@
     "immich_ml": "Gezichten en slim zoeken (machine learning)",
     "immich_ml_help": "Nog een container; heeft 1–2 GB meer geheugen nodig. De fotolijst heeft het niet nodig.",
     "immich_auto_update": "Immich automatisch bijwerken",
-    "immich_auto_update_help": "Nieuwere versies van Immich 3 worden geladen als de instantie start",
+    "immich_auto_update_help": "Nieuwere versies van Immich 4 worden geladen als de instantie start",
     "immich_stop": "Immich met de instantie stoppen",
     "immich_stop_help": "Anders blijft Immich draaien en blijven de telefoons uploaden",
     "immich_status_no_folder": "Kies de map voor de foto's en sla op: dan starten de containers.",

@@ -79,7 +79,7 @@
     "immich_ml": "Rostos e busca inteligente (aprendizado de máquina)",
     "immich_ml_help": "Mais um contêiner; precisa de 1–2 GB de memória a mais. A moldura de fotos não precisa dele.",
     "immich_auto_update": "Atualizar o Immich automaticamente",
-    "immich_auto_update_help": "Versões mais novas do Immich 3 são baixadas quando a instância inicia",
+    "immich_auto_update_help": "Versões mais novas do Immich 4 são baixadas quando a instância inicia",
     "immich_stop": "Parar o Immich com a instância",
     "immich_stop_help": "Senão o Immich continua rodando e os celulares continuam enviando",
     "immich_status_no_folder": "Escolha a pasta para as fotos e salve: então os contêineres iniciam.",

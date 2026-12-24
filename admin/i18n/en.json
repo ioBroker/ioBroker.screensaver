@@ -79,7 +79,7 @@
     "immich_ml": "Faces and smart search (machine learning)",
     "immich_ml_help": "One more container; needs 1–2 GB of memory more. The photo frame does not need it.",
     "immich_auto_update": "Update Immich automatically",
-    "immich_auto_update_help": "Newer versions of Immich 3 are pulled when the instance starts",
+    "immich_auto_update_help": "Newer versions of Immich 4 are pulled when the instance starts",
     "immich_stop": "Stop Immich with the instance",
     "immich_stop_help": "Otherwise Immich keeps running and the phones keep uploading",
     "immich_status_no_folder": "Choose the folder for the photos and save: the containers start then.",

@@ -79,7 +79,7 @@
     "immich_ml": "Volti e ricerca intelligente (machine learning)",
     "immich_ml_help": "Un container in più; servono 1–2 GB di memoria in più. La cornice non ne ha bisogno.",
     "immich_auto_update": "Aggiorna Immich automaticamente",
-    "immich_auto_update_help": "Le versioni più recenti di Immich 3 vengono scaricate all’avvio dell’istanza",
+    "immich_auto_update_help": "Le versioni più recenti di Immich 4 vengono scaricate all’avvio dell’istanza",
     "immich_stop": "Ferma Immich con l’istanza",
     "immich_stop_help": "Altrimenti Immich continua a girare e i telefoni continuano a caricare",
     "immich_status_no_folder": "Scegli la cartella per le foto e salva: poi i container si avviano.",

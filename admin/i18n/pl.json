@@ -79,7 +79,7 @@
     "immich_ml": "Twarze i inteligentne wyszukiwanie (uczenie maszynowe)",
     "immich_ml_help": "Jeszcze jeden kontener; potrzebuje 1–2 GB pamięci więcej. Ramka na zdjęcia go nie potrzebuje.",
     "immich_auto_update": "Aktualizuj Immich automatycznie",
-    "immich_auto_update_help": "Nowsze wersje Immich 3 są pobierane przy starcie instancji",
+    "immich_auto_update_help": "Nowsze wersje Immich 4 są pobierane przy starcie instancji",
     "immich_stop": "Zatrzymuj Immich razem z instancją",
     "immich_stop_help": "W przeciwnym razie Immich działa dalej, a telefony nadal przesyłają",
     "immich_status_no_folder": "Wybierz folder na zdjęcia i zapisz: wtedy kontenery wystartują.",

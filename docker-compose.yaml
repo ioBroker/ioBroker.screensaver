@@ -3,7 +3,7 @@ version: '3.9'
 # Immich (https://immich.app) in Docker, run by @iobroker/plugin-docker for this instance. Optional: nothing runs
 # unless "Run Immich in Docker" is checked in the settings (dockerImmich.enabled).
 #
-# Built after the docker-compose.yml of Immich v3.4.2. The plugin prefixes every container, volume and network with
+# Built after the docker-compose.yml of Immich v4.0.1. The plugin prefixes every container, volume and network with
 # `iob_screensaver_<instance>_`, so the server finds the others by the hostnames given in its environment, not by
 # the service names of the original file.
 #
@@ -18,7 +18,10 @@ version: '3.9'
 services:
     database:
         container_name: database
-        image: ghcr.io/immich-app/postgres:14-vectorchord0.4.3-pgvectors0.2.0
+        # The variant "-upgrade" on purpose: up to version 0.1.1 of the adapter this was PostgreSQL 14, and the plain
+        # image of 19 refuses to start on such a volume. This one converts it on its first start (the old database
+        # stays in the volume as `14.bak`), creates a new one on an empty volume, and else just runs PostgreSQL 19.
+        image: ghcr.io/immich-app/postgres:19-vectorchord1.5.0-upgrade
         labels:
             - 'iobEnabled=${config.dockerImmich.enabled:-false}'
             - 'iobStopOnUnload=${config.dockerImmich.stopIfInstanceStopped:-false}'
@@ -53,15 +56,13 @@ services:
 
     immich-ml:
         container_name: immich-ml
-        image: ghcr.io/immich-app/immich-machine-learning:v3
+        image: ghcr.io/immich-app/immich-machine-learning:v4
         labels:
             # unchecked together with dockerImmich.enabled by the settings dialog (onChange of the checkbox)
             - 'iobEnabled=${config.dockerImmich.machineLearning:-false}'
             - 'iobStopOnUnload=${config.dockerImmich.stopIfInstanceStopped:-false}'
             - 'iobAutoImageUpdate=${config.dockerImmich.autoImageUpdate:-true}'
             - 'iobWaitForReady=true'
-        environment:
-            - 'MACHINE_LEARNING_MODEL_REVISION=v2'
         volumes:
             - model-cache:/cache
         networks:
@@ -71,7 +72,7 @@ services:
     immich-server:
         container_name: immich-server
         # the major version is fixed: a new major version of Immich may need another database image
-        image: ghcr.io/immich-app/immich-server:v3
+        image: ghcr.io/immich-app/immich-server:v4
         labels:
             - 'iobEnabled=${config.dockerImmich.enabled:-false}'
             - 'iobStopOnUnload=${config.dockerImmich.stopIfInstanceStopped:-false}'
@@ -86,11 +87,13 @@ services:
             - 'DB_PASSWORD=immich_iobroker'
             - 'DB_DATABASE_NAME=immich'
             - 'REDIS_HOSTNAME=iob_screensaver_${instance}_redis'
-            - 'IMMICH_MACHINE_LEARNING_ENABLED=${config.dockerImmich.machineLearning:-false}'
-            - 'IMMICH_MACHINE_LEARNING_URL=http://iob_screensaver_${instance}_immich-ml:3003'
+            - 'IMMICH_CONFIG_MACHINE_LEARNING_ENABLED=${config.dockerImmich.machineLearning:-false}'
+            - 'IMMICH_CONFIG_MACHINE_LEARNING_URLS=http://iob_screensaver_${instance}_immich-ml:3003'
         volumes:
             # the folder chosen in the settings: the photos, their thumbnails and the nightly dumps of the database
             - '${config.dockerImmich.location}:/data'
+            # what Immich can download again (e.g. the places for the coordinates); on a fast disk
+            - server-cache:/cache
             - '/etc/localtime:/etc/localtime:ro'
         networks:
             - true
@@ -103,3 +106,4 @@ networks:
 volumes:
     database:
     model-cache:
+    server-cache:

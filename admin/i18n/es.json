@@ -79,7 +79,7 @@
     "immich_ml": "Caras y búsqueda inteligente (aprendizaje automático)",
     "immich_ml_help": "Un contenedor más; necesita 1–2 GB más de memoria. El marco de fotos no lo necesita.",
     "immich_auto_update": "Actualizar Immich automáticamente",
-    "immich_auto_update_help": "Las versiones más nuevas de Immich 3 se descargan al iniciar la instancia",
+    "immich_auto_update_help": "Las versiones más nuevas de Immich 4 se descargan al iniciar la instancia",
     "immich_stop": "Detener Immich con la instancia",
     "immich_stop_help": "Si no, Immich sigue funcionando y los móviles siguen subiendo",
     "immich_status_no_folder": "Elige la carpeta para las fotos y guarda: entonces arrancan los contenedores.",
