@@ -46,6 +46,7 @@ The web components take React from the host: web or admin must serve the shared 
 -->
 ### **WORK IN PROGRESS**
 * (@GermanBluefox) Immich in Docker is now Immich 4 with PostgreSQL 19. An existing database is converted on the first start and the old one is kept; back up the folder of the photos before the update
+* (@GermanBluefox) The Immich app on the phone must be version 3 or newer
 
 ### 0.1.1 (2026-11-23)
 * (@GermanBluefox) Releases are published to npm directly from GitHub (trusted publishing)

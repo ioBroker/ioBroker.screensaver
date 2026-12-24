@@ -3,6 +3,19 @@
     "name": "screensaver",
     "version": "0.1.1",
     "news": {
+      "NEXT": {
+        "en": "Immich in Docker is now Immich 4 with PostgreSQL 19. An existing database is converted on the first start and the old one is kept; back up the folder of the photos before the update\nThe Immich app on the phone must be version 3 or newer",
+        "de": "Immich in Docker ist jetzt Immich 4 mit PostgreSQL 19. Eine vorhandene Datenbank wird beim ersten Start umgewandelt, die alte bleibt erhalten; vor dem Update den Ordner der Fotos sichern\nDie Immich-App auf dem Handy muss mindestens Version 3 sein",
+        "ru": "Immich в Docker теперь версии 4 с PostgreSQL 19. Существующая база данных преобразуется при первом запуске, старая сохраняется; перед обновлением сделайте резервную копию папки с фотографиями\nПриложение Immich на телефоне должно быть версии 3 или новее",
+        "pt": "O Immich no Docker é agora o Immich 4 com PostgreSQL 19. Uma base de dados existente é convertida no primeiro arranque e a antiga é mantida; faça uma cópia de segurança da pasta das fotos antes da atualização\nA aplicação Immich no telemóvel tem de ser a versão 3 ou mais recente",
+        "nl": "Immich in Docker is nu Immich 4 met PostgreSQL 19. Een bestaande database wordt bij de eerste start omgezet en de oude blijft bewaard; maak vóór de update een back-up van de map met de foto's\nDe Immich-app op de telefoon moet versie 3 of nieuwer zijn",
+        "fr": "Immich dans Docker passe à Immich 4 avec PostgreSQL 19. Une base de données existante est convertie au premier démarrage et l'ancienne est conservée ; sauvegardez le dossier des photos avant la mise à jour\nL'application Immich sur le téléphone doit être en version 3 ou plus récente",
+        "it": "Immich in Docker è ora Immich 4 con PostgreSQL 19. Un database esistente viene convertito al primo avvio e quello vecchio viene conservato; eseguire un backup della cartella delle foto prima dell'aggiornamento\nL'app Immich sul telefono deve essere alla versione 3 o successiva",
+        "es": "Immich en Docker es ahora Immich 4 con PostgreSQL 19. Una base de datos existente se convierte en el primer arranque y la antigua se conserva; haga una copia de seguridad de la carpeta de las fotos antes de actualizar\nLa aplicación Immich del teléfono debe ser la versión 3 o posterior",
+        "pl": "Immich w Dockerze to teraz Immich 4 z PostgreSQL 19. Istniejąca baza danych jest konwertowana przy pierwszym uruchomieniu, a stara zostaje zachowana; przed aktualizacją wykonaj kopię zapasową folderu ze zdjęciami\nAplikacja Immich w telefonie musi być w wersji 3 lub nowszej",
+        "uk": "Immich у Docker тепер версії 4 з PostgreSQL 19. Наявна база даних перетворюється під час першого запуску, стара зберігається; перед оновленням зробіть резервну копію папки з фотографіями\nЗастосунок Immich на телефоні має бути версії 3 або новішої",
+        "zh-cn": "Docker 中的 Immich 现为 Immich 4，使用 PostgreSQL 19。现有数据库会在首次启动时转换，旧数据库会保留；更新前请备份照片文件夹\n手机上的 Immich 应用必须为版本 3 或更高版本"
+      },
       "0.1.1": {
         "en": "Releases are published to npm directly from GitHub (trusted publishing)",
         "de": "Releases werden direkt von GitHub auf npm veröffentlicht (Trusted Publishing)",
