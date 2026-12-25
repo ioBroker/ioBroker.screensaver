@@ -44,7 +44,7 @@ The web components take React from the host: web or admin must serve the shared 
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 0.2.1 (2026-12-25)
 * (@GermanBluefox) Fixed: the database container of Immich in Docker was created anew on every start of the instance (the data was kept)
 
 ### 0.2.0 (2026-12-24)

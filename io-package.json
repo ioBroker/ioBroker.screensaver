@@ -1,9 +1,9 @@
 {
   "common": {
     "name": "screensaver",
-    "version": "0.2.0",
+    "version": "0.2.1",
     "news": {
-      "NEXT": {
+      "0.2.1": {
         "en": "Fixed: the database container of Immich in Docker was created anew on every start of the instance (the data was kept)",
         "de": "Behoben: Der Datenbank-Container von Immich in Docker wurde bei jedem Start der Instanz neu angelegt (die Daten blieben erhalten)",
         "ru": "Исправлено: контейнер базы данных Immich в Docker создавался заново при каждом запуске экземпляра (данные сохранялись)",
