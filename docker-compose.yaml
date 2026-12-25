@@ -38,6 +38,9 @@ services:
         volumes:
             # on the local disk of the Docker host: Immich does not support the database on a network share
             - database:/var/lib/postgresql/data
+            # The image declares a volume for this folder. Without a name of its own Docker creates an anonymous one,
+            # the plugin finds a mount that is not in this file, and recreates the container on every start.
+            - database-root:/var/lib/postgresql
         shm_size: 128m
         networks:
             - true
@@ -105,5 +108,6 @@ networks:
 
 volumes:
     database:
+    database-root:
     model-cache:
     server-cache:

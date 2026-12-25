@@ -385,6 +385,23 @@ describe('docker-compose.yaml through @iobroker/plugin-docker', () => {
         }
         // a volume of PostgreSQL 14 (adapter <= 0.1.1) only starts with the variant that converts it
         assert.match(byName(list, 'database').image, /\/postgres:19-.*-upgrade$/);
+        // Every volume an image declares needs a mount here: else Docker adds an anonymous one, which the plugin takes
+        // for a changed configuration, and it recreates the container on every start of the instance. The lists are
+        // the `Config.Volumes` of the images; look at them again when an image changes.
+        const declared: Record<string, string[]> = {
+            database: ['/var/lib/postgresql'],
+            redis: [],
+            'immich-ml': [],
+            'immich-server': ['/data'],
+        };
+        for (const container of list) {
+            const targets = (container.mounts || []).map(mount => mount.target);
+            for (const folder of declared[container.name]) {
+                assert.ok(targets.includes(folder), `${container.name}: ${folder}`);
+            }
+        }
+        // the entrypoint of the image keeps the database in this mount, where PostgreSQL 14 had it
+        assert.ok(byName(list, 'database').mounts?.some(mount => mount.target === '/var/lib/postgresql/data'));
         // both parts of Immich in the same major version
         assert.equal(byName(list, 'immich-server').image.split(':')[1], byName(list, 'immich-ml').image.split(':')[1]);
 

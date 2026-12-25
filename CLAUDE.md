@@ -90,6 +90,8 @@ Single build stages: `npx tsx tasks.ts --widget-2-compile` then `--widget-3-copy
   image of 19 refuses to start on such a volume. Go to the plain tag only when no such installation is left. The
   plugin replaces the containers one after the other in the order of the file, so the old server runs for a while
   on the new database: every new database image must work with the previous major version of Immich too.
+  Every folder an image declares as `VOLUME` needs a mount in the compose file (`database-root` for PostgreSQL 19):
+  the anonymous volume Docker adds otherwise counts as a difference and recreates the container on every start.
 - `lib/immichLink.ts` — the card "Immich" in admin's quick access (Intro): an entry `immich` of `common.localLinks`
   of the instance object, `http://%ip%:<port>` for Docker (admin puts in the address of the instance's host) or the
   URL of an own Immich. `onReady` writes it only when it changes: js-controller restarts the instance on every change

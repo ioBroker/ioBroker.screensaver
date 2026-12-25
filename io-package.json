@@ -3,6 +3,19 @@
     "name": "screensaver",
     "version": "0.2.0",
     "news": {
+      "NEXT": {
+        "en": "Fixed: the database container of Immich in Docker was created anew on every start of the instance (the data was kept)",
+        "de": "Behoben: Der Datenbank-Container von Immich in Docker wurde bei jedem Start der Instanz neu angelegt (die Daten blieben erhalten)",
+        "ru": "Исправлено: контейнер базы данных Immich в Docker создавался заново при каждом запуске экземпляра (данные сохранялись)",
+        "pt": "Corrigido: o contentor da base de dados do Immich no Docker era recriado em cada arranque da instância (os dados eram mantidos)",
+        "nl": "Opgelost: de databasecontainer van Immich in Docker werd bij elke start van de instantie opnieuw aangemaakt (de gegevens bleven behouden)",
+        "fr": "Corrigé : le conteneur de la base de données d'Immich dans Docker était recréé à chaque démarrage de l'instance (les données étaient conservées)",
+        "it": "Corretto: il container del database di Immich in Docker veniva ricreato a ogni avvio dell'istanza (i dati venivano conservati)",
+        "es": "Corregido: el contenedor de la base de datos de Immich en Docker se volvía a crear en cada inicio de la instancia (los datos se conservaban)",
+        "pl": "Naprawiono: kontener bazy danych Immich w Dockerze był tworzony od nowa przy każdym uruchomieniu instancji (dane były zachowane)",
+        "uk": "Виправлено: контейнер бази даних Immich у Docker створювався заново під час кожного запуску екземпляра (дані зберігалися)",
+        "zh-cn": "已修复：Docker 中 Immich 的数据库容器在实例每次启动时都会重新创建（数据已保留）"
+      },
       "0.2.0": {
         "en": "Immich in Docker is now Immich 4 with PostgreSQL 19. An existing database is converted on the first start and the old one is kept; back up the folder of the photos before the update\nThe Immich app on the phone must be version 3 or newer",
         "de": "Immich in Docker ist jetzt Immich 4 mit PostgreSQL 19. Eine vorhandene Datenbank wird beim ersten Start umgewandelt, die alte bleibt erhalten; vor dem Update den Ordner der Fotos sichern\nDie Immich-App auf dem Handy muss mindestens Version 3 sein",
